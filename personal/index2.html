@@ -388,7 +388,7 @@
 
         emptyEl.style.display = 'none';
 
-        // 日付の新しい順
+        // 日付の新しい順 
         const sorted = [...records].sort((a, b) => {
             if (b.date && a.date) return b.date.localeCompare(a.date);
             if (b.date) return 1;
