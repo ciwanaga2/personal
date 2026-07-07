@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⛏️ CraftWorld — スティーブのワールド</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- ヘッダー -->
+    <header class="mc-header">
+      <h1>⛏️ CraftWorld 🐔</h1>
+      <p class="mc-subtitle">— スティーブのワールドへようこそ —</p>
+    </header>
+
+    <!-- ゲームエリア -->
+    <main class="game-area">
+      <div class="game-container">
+        <div class="game-hud">
+          <span class="hud-item" id="current-block-display">選択中: 🟫 土</span>
+          <span class="hud-item" id="life-display">❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️</span>
+          <span class="hud-item" id="block-count">設置数: 0</span>
+        </div>
+        <div class="game-hud inventory-hud">
+          <span class="hud-item">🎒 持ち物:</span>
+          <span class="hud-item" id="inventory-display">(空)</span>
+        </div>
+        <canvas id="game-canvas" width="800" height="480"></canvas>
+        <div class="game-controls">
+          <p class="controls-title">🎮 操作方法</p>
+          <div class="controls-list">
+            <span>WASD / 矢印: 移動・ジャンプ</span>
+            <span>左クリック: ブロック設置（持ち物から消費）</span>
+            <span>右クリック: ブロック破壊（持ち物に追加）</span>
+            <span>E: 近くの動物を攻撃 → 肉入手</span>
+            <span>Q: 肉を食べる → ❤️回復</span>
+            <span>1〜6キー: ブロック切替</span>
+            <span>R: リスタート（ゲームオーバー時）</span>
+          </div>
+        </div>
+        <!-- ブロック選択パレット -->
+        <div class="block-palette">
+          <p class="palette-title">🧱 ブロック選択</p>
+          <div class="palette-items" id="palette">
+            <button class="palette-btn active" data-block="dirt" title="土">🟫</button>
+            <button class="palette-btn" data-block="grass" title="草">🟩</button>
+            <button class="palette-btn" data-block="stone" title="石">⬜</button>
+            <button class="palette-btn" data-block="wood" title="木">🟧</button>
+            <button class="palette-btn" data-block="water" title="水">🟦</button>
+            <button class="palette-btn" data-block="sand" title="砂">🟨</button>
+            <button class="palette-btn" data-block="brick" title="レンガ">🧱</button>
+            <button class="palette-btn" data-block="glass" title="ガラス">🥕</button>
+            <button class="palette-btn" data-block="workbench" title="作業台">🏠</button>
+          </div>
+        </div>
+        <!-- クラフトテーブル -->
+        <div class="crafting-section">
+          <p class="palette-title">🔨 クラフト</p>
+          <div class="crafting-area">
+            <div class="crafting-grid">
+              <div class="craft-slot" data-slot="0"></div>
+              <div class="craft-slot" data-slot="1"></div>
+              <div class="craft-slot" data-slot="2"></div>
+              <div class="craft-slot" data-slot="3"></div>
+            </div>
+            <div class="craft-arrow">➡️</div>
+            <div class="craft-result" id="craft-result"></div>
+            <button class="craft-btn" id="craft-btn">クラフト!</button>
+          </div>
+          <div class="recipes-hint">
+            <p class="recipes-title">📖 レシピ</p>
+            <ul class="recipes-list">
+              <li><span class="recipe-item">🟧×4 → 🏠 作業台</span></li>
+              <li><span class="recipe-item">⬜×2 → ⚔️ 石の剣</span></li>
+              <li><span class="recipe-item">🟧×2 + ⬜×2 → ⛏️ ツルハシ</span></li>
+              <li><span class="recipe-item">🟩×4 → 🧱 レンガ</span></li>
+              <li><span class="recipe-item">🟨×3 + 🟦×1 → 🥕 ガラス</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 自己紹介（サブ） -->
+    <section class="profile-section">
+      <div class="mc-panel">
+        <h2>📋 プレイヤー情報</h2>
+        <div class="player-info">
+          <div class="player-skin">
+            <div class="pixel-avatar" id="pixel-avatar"></div>
+          </div>
+          <div class="player-details">
+            <table class="mc-table">
+              <tr><th>名前</th><td>スティーブ</td></tr>
+              <tr><th>職業</th><td>プロマインクラフター</td></tr>
+              <tr><th>好き</th><td>🐔 ニワトリ / レッドストーン回路 / 建築</td></tr>
+              <tr><th>苦手</th><td>クリーパー / 溶岩ダイブ / 全ロス</td></tr>
+              <tr><th>相棒</th><td>🐔 ニワトリのコッコ（いつも隣にいる）</td></tr>
+              <tr><th>実績</th><td>どうやってここまで？</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="mc-footer">
+      <p>⛏️ CraftWorld v1.0 — Built with HTML/CSS/JS 🐔</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
