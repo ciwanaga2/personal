@@ -1,0 +1,475 @@
+/* ========================================
+   ⛏️ Minecraft-Style Pixel Theme
+   ======================================== */
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
+
+:root {
+  --mc-dirt: #8B5E3C;
+  --mc-grass: #5D9B47;
+  --mc-stone: #7F7F7F;
+  --mc-wood: #A0722A;
+  --mc-sky-top: #78B9FF;
+  --mc-sky-bottom: #C9E8FF;
+  --mc-dark: #2D2D2D;
+  --mc-darker: #1a1a1a;
+  --mc-panel-bg: #C6C6C6;
+  --mc-panel-border-light: #FFFFFF;
+  --mc-panel-border-dark: #555555;
+  --mc-text: #3F3F3F;
+  --mc-green: #55FF55;
+  --mc-gold: #FFAA00;
+  --font-pixel: 'DotGothic16', cursive;
+}
+
+/* ========================================
+   Base
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-pixel);
+  background: linear-gradient(180deg, var(--mc-sky-top) 0%, var(--mc-sky-bottom) 40%, var(--mc-grass) 40.1%, var(--mc-dirt) 55%, var(--mc-stone) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: var(--mc-text);
+  image-rendering: pixelated;
+}
+
+.page-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ========================================
+   Minecraft Panel Style (共通パネル)
+   ======================================== */
+.mc-panel {
+  background: var(--mc-panel-bg);
+  border: 4px solid var(--mc-dark);
+  border-top-color: var(--mc-panel-border-light);
+  border-left-color: var(--mc-panel-border-light);
+  border-right-color: var(--mc-panel-border-dark);
+  border-bottom-color: var(--mc-panel-border-dark);
+  padding: 20px;
+  box-shadow: 
+    inset 2px 2px 0 rgba(255,255,255,0.3),
+    inset -2px -2px 0 rgba(0,0,0,0.2),
+    4px 4px 0 rgba(0,0,0,0.3);
+}
+
+/* ========================================
+   Header
+   ======================================== */
+.mc-header {
+  text-align: center;
+  margin-bottom: 24px;
+  background: var(--mc-darker);
+  border: 4px solid var(--mc-dark);
+  padding: 20px;
+  box-shadow: 
+    inset 0 0 20px rgba(0,0,0,0.5),
+    4px 4px 0 rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.mc-header::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border: 2px solid rgba(255,255,255,0.05);
+  pointer-events: none;
+}
+
+.mc-header h1 {
+  font-size: 2.4rem;
+  color: var(--mc-gold);
+  text-shadow: 
+    3px 3px 0 #3F2A00,
+    -1px -1px 0 #3F2A00,
+    1px -1px 0 #3F2A00,
+    -1px 1px 0 #3F2A00;
+  letter-spacing: 0.05em;
+}
+
+.mc-subtitle {
+  color: var(--mc-green);
+  font-size: 1rem;
+  margin-top: 8px;
+  text-shadow: 1px 1px 0 #003300;
+}
+
+/* ========================================
+   Game Area
+   ======================================== */
+.game-area {
+  margin-bottom: 24px;
+}
+
+.game-container {
+  background: var(--mc-darker);
+  border: 4px solid var(--mc-dark);
+  padding: 12px;
+  box-shadow: 
+    inset 0 0 20px rgba(0,0,0,0.5),
+    4px 4px 0 rgba(0,0,0,0.3);
+}
+
+.game-hud {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: rgba(0,0,0,0.6);
+  border: 2px solid #444;
+}
+
+.hud-item {
+  color: #fff;
+  font-size: 0.85rem;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.inventory-hud {
+  margin-top: 4px;
+  background: rgba(80, 50, 20, 0.6);
+  border-color: #6b5030;
+}
+
+#game-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 3px solid #444;
+  cursor: crosshair;
+  background: #87CEEB;
+  image-rendering: pixelated;
+}
+
+.game-controls {
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(0,0,0,0.5);
+  border: 2px solid #444;
+}
+
+.controls-title {
+  color: var(--mc-gold);
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.controls-list {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: #ccc;
+  font-size: 0.8rem;
+}
+
+.controls-list span {
+  background: rgba(255,255,255,0.05);
+  padding: 3px 8px;
+  border: 1px solid #555;
+}
+
+/* ========================================
+   Block Palette
+   ======================================== */
+.block-palette {
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(0,0,0,0.5);
+  border: 2px solid #444;
+}
+
+.palette-title {
+  color: var(--mc-gold);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.palette-items {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.palette-btn {
+  width: 48px;
+  height: 48px;
+  font-size: 1.8rem;
+  border: 3px solid var(--mc-dark);
+  border-top-color: #888;
+  border-left-color: #888;
+  background: var(--mc-panel-bg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+
+.palette-btn:hover {
+  transform: scale(1.1);
+  border-color: #fff;
+}
+
+.palette-btn.active {
+  border-color: var(--mc-gold);
+  background: #555;
+  box-shadow: 
+    0 0 0 2px var(--mc-gold),
+    inset 0 0 10px rgba(255,170,0,0.3);
+}
+
+/* ========================================
+   Crafting Table
+   ======================================== */
+.crafting-section {
+  margin-top: 10px;
+  padding: 12px;
+  background: rgba(0,0,0,0.5);
+  border: 2px solid #444;
+}
+
+.crafting-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.crafting-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.craft-slot {
+  width: 48px;
+  height: 48px;
+  background: #555;
+  border: 3px solid #333;
+  border-top-color: #222;
+  border-left-color: #222;
+  border-right-color: #777;
+  border-bottom-color: #777;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.craft-slot:hover {
+  border-color: var(--mc-gold);
+}
+
+.craft-slot.filled {
+  background: #666;
+  box-shadow: inset 0 0 8px rgba(255, 170, 0, 0.2);
+}
+
+.craft-arrow {
+  font-size: 1.8rem;
+}
+
+.craft-result {
+  width: 56px;
+  height: 56px;
+  background: #4a3a2a;
+  border: 3px solid #6b5030;
+  border-top-color: #8a6a40;
+  border-left-color: #8a6a40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.craft-result.has-item {
+  box-shadow: 0 0 12px rgba(255, 170, 0, 0.4);
+  animation: craft-glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes craft-glow {
+  from { box-shadow: 0 0 8px rgba(255, 170, 0, 0.3); }
+  to { box-shadow: 0 0 16px rgba(255, 170, 0, 0.6); }
+}
+
+@keyframes craftMsg {
+  0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+}
+
+.craft-btn {
+  font-family: var(--font-pixel);
+  padding: 8px 16px;
+  background: #4A8B35;
+  border: 3px solid #333;
+  border-top-color: #6AB84A;
+  border-left-color: #6AB84A;
+  border-right-color: #2D5A1E;
+  border-bottom-color: #2D5A1E;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 #1a3a10;
+  transition: transform 0.1s;
+}
+
+.craft-btn:hover {
+  transform: scale(1.05);
+}
+
+.craft-btn:active {
+  transform: scale(0.95);
+  border-top-color: #2D5A1E;
+  border-left-color: #2D5A1E;
+  border-right-color: #6AB84A;
+  border-bottom-color: #6AB84A;
+}
+
+.recipes-hint {
+  border-top: 1px solid #555;
+  padding-top: 10px;
+}
+
+.recipes-title {
+  color: var(--mc-gold);
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.recipes-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recipe-item {
+  font-size: 0.8rem;
+  color: #bbb;
+  background: rgba(255,255,255,0.05);
+  padding: 3px 8px;
+  border: 1px solid #444;
+}
+
+/* ========================================
+   Profile Section
+   ======================================== */
+.profile-section {
+  margin-bottom: 24px;
+}
+
+.profile-section h2 {
+  font-size: 1.3rem;
+  color: var(--mc-dark);
+  margin-bottom: 16px;
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+}
+
+.player-info {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.player-skin {
+  flex-shrink: 0;
+}
+
+.pixel-avatar {
+  width: 96px;
+  height: 96px;
+  background: var(--mc-darker);
+  border: 3px solid var(--mc-dark);
+  image-rendering: pixelated;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.mc-table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.mc-table th,
+.mc-table td {
+  padding: 6px 12px;
+  border: 2px solid var(--mc-dark);
+  text-align: left;
+}
+
+.mc-table th {
+  background: var(--mc-dark);
+  color: var(--mc-gold);
+  text-shadow: 1px 1px 0 #000;
+  width: 80px;
+}
+
+.mc-table td {
+  background: rgba(255,255,255,0.3);
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.mc-footer {
+  text-align: center;
+  padding: 16px;
+  background: var(--mc-darker);
+  border: 4px solid var(--mc-dark);
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+}
+
+.mc-footer p {
+  color: #888;
+  font-size: 0.85rem;
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 600px) {
+  .mc-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .player-info {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .controls-list {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .palette-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.4rem;
+  }
+}
